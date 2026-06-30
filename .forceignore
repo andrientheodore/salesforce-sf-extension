@@ -1,0 +1,7 @@
+.DS_Store
+node_modules
+.npm-cache
+package-lock.json
+sleekflow-messages
+coverage
+**/__tests__/**

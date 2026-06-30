@@ -1,0 +1,14 @@
+{
+  "name": "salesforce-sf-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Salesforce Lightning Web Component for read-only SleekFlow messages on Lead and Contact records.",
+  "scripts": {
+    "test": "npm run test:lwc",
+    "test:lwc": "sfdx-lwc-jest",
+    "test:lwc:watch": "sfdx-lwc-jest --watch"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^7.1.2"
+  }
+}

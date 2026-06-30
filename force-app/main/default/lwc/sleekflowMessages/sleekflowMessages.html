@@ -1,0 +1,140 @@
+<template>
+    <lightning-card title="SleekFlow Messages" icon-name="standard:messaging_conversation">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh SleekFlow messages"
+            title="Refresh SleekFlow messages"
+            onclick={handleRefresh}
+            disabled={isLoading}
+        ></lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template if:true={isLoading}>
+                <div class="slds-p-vertical_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading SleekFlow messages" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{errorMessage}</h2>
+                    </div>
+                </template>
+
+                <template if:false={errorMessage}>
+                    <template if:true={hasConversationUrl}>
+                        <p class="slds-m-bottom_small">
+                            <lightning-formatted-url
+                                value={conversationUrl}
+                                label="Conversation Link"
+                                target="_blank"
+                            ></lightning-formatted-url>
+                        </p>
+                    </template>
+
+                    <template if:true={hasContactInfo}>
+                        <dl class="slds-list_horizontal slds-wrap slds-m-bottom_small">
+                            <template if:true={contactOwnerName}>
+                                <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Owner">Owner:</dt>
+                                <dd class="slds-item_detail slds-truncate" title={contactOwnerName}>{contactOwnerName}</dd>
+                            </template>
+
+                            <template if:true={lastContactedFromCompany}>
+                                <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Last Contacted Company">
+                                    Last Contacted (Company):
+                                </dt>
+                                <dd class="slds-item_detail slds-truncate">
+                                    <lightning-formatted-date-time
+                                        value={lastContactedFromCompany}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit"
+                                    ></lightning-formatted-date-time>
+                                </dd>
+                            </template>
+
+                            <template if:true={lastContactedFromUser}>
+                                <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Last Contacted Agent">
+                                    Last Contacted (Agent):
+                                </dt>
+                                <dd class="slds-item_detail slds-truncate">
+                                    <lightning-formatted-date-time
+                                        value={lastContactedFromUser}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit"
+                                    ></lightning-formatted-date-time>
+                                </dd>
+                            </template>
+                        </dl>
+
+                        <template if:true={hasLabels}>
+                            <div class="slds-m-bottom_medium">
+                                <p class="slds-text-title slds-m-bottom_xx-small">Labels</p>
+                                <div class="label-list">
+                                    <template for:each={labels} for:item="label">
+                                        <lightning-badge key={label} label={label}></lightning-badge>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <div class="slds-border_top slds-p-top_medium">
+                        <template if:true={hasMessages}>
+                            <p class="slds-text-title_bold slds-m-bottom_small">
+                                SleekFlow Conversation ({messageCount} messages)
+                            </p>
+
+                            <div class="table-wrap">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="From">From</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Message">Message</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Status">Status</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={messages} for:item="message">
+                                            <tr key={message.key}>
+                                                <td>
+                                                    <div class="slds-truncate" title={message.fromName}>{message.fromName}</div>
+                                                </td>
+                                                <td>
+                                                    <div class="message-content" title={message.messageContent}>
+                                                        {message.messageContent}
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <lightning-badge label={message.status} class={message.statusClass}></lightning-badge>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+
+                        <template if:false={hasMessages}>
+                            <p>No SleekFlow messages found for this record.</p>
+                        </template>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

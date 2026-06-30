@@ -1,0 +1,24 @@
+.label-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.table-wrap {
+    max-height: 24rem;
+    overflow: auto;
+}
+
+.message-content {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.status-received {
+    --slds-c-badge-color-background: var(--slds-g-color-success-base-95, #eef7ee);
+    --slds-c-badge-text-color: var(--slds-g-color-success-base-30, #2e844a);
+}
+
+.status-default {
+    --slds-c-badge-color-background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
